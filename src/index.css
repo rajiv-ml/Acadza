@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #121212;
+    background-color: #FCFCFC;
+  }
+
+  /* Consistent accessible focus outline */
+  *:focus-visible {
+    outline: 2px solid #E1671B;
+    outline-offset: 2px;
+  }
+}
+
+/* Flat, clean range slider styling */
+input[type='range'].acadza-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].acadza-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #E6EBF1;
+}
+
+input[type='range'].acadza-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: #E1671B;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(18, 18, 18, 0.25);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].acadza-slider::-webkit-slider-thumb:hover {
+  background: #C95A14;
+  transform: scale(1.06);
+}
+
+input[type='range'].acadza-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #E6EBF1;
+}
+
+input[type='range'].acadza-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #E1671B;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(18, 18, 18, 0.25);
+}
+
+/* 3D Flip Card utility for Warm-Up Formula Sheet DOST */
+.flip-perspective {
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* One-shot onboarding step transition (no looping) */
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-enter {
+  animation: stepEnter 0.24s ease-out both;
+}
